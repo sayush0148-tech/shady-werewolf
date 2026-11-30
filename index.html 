@@ -3,160 +3,484 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d1b">
 <meta name="description" content="MANVEXA - Connect People. Create Change.">
 <title>MANVEXA | Connect People. Create Change.</title>
 
 <style>
 :root {
-  --bg:#080d1b;
-  --card:#111a2d;
-  --accent:#8b7cff;
-  --cyan:#45d9e8;
-  --text:#f5f7ff;
-  --muted:#a5b0c5;
-  --border:#ffffff19;
+  --bg: #080d1b;
+  --surface: #111a2d;
+  --surface2: #17233a;
+  --accent: #8b7cff;
+  --cyan: #45d9e8;
+  --text: #f5f7ff;
+  --muted: #a5b0c5;
+  --border: rgba(255,255,255,.10);
+  --radius: 18px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.6;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-a{text-decoration:none;color:inherit}
-button{cursor:pointer;font:inherit}
-.container{width:90%;max-width:1100px;margin:auto}
-header{
-  position:sticky;top:0;z-index:10;
-  background:#080d1bf2;border-bottom:1px solid var(--border)
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
 }
-nav{
-  min-height:70px;display:flex;
-  justify-content:space-between;align-items:center
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
 }
-.logo{
-  font-size:25px;font-weight:900;letter-spacing:2px;
-  background:linear-gradient(90deg,var(--accent),var(--cyan));
-  color:transparent;background-clip:text
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
-.nav-links{display:flex;gap:25px;align-items:center}
-.nav-links a{color:var(--muted);font-size:14px}
-.nav-links a:hover{color:var(--cyan)}
-.menu{display:none;background:none;border:0;color:white;font-size:25px}
-.btn{
-  display:inline-block;padding:12px 23px;border:0;
-  border-radius:9px;color:white;font-weight:bold;
-  background:linear-gradient(110deg,var(--accent),#5867ef)
+
+button, input {
+  font: inherit;
 }
-.outline{background:transparent;border:1px solid var(--border)}
-.hero{
-  min-height:570px;display:grid;place-items:center;
-  text-align:center;padding:80px 15px;
-  background:radial-gradient(ellipse at 50% 20%,#5146a044,transparent 65%)
+
+button {
+  cursor: pointer;
 }
-.tag{
-  display:inline-block;padding:6px 15px;border-radius:30px;
-  border:1px solid #8b7cff66;color:var(--cyan);
-  font-size:13px;margin-bottom:20px
+
+.container {
+  width: 90%;
+  max-width: 1150px;
+  margin: auto;
 }
-h1{font-size:clamp(42px,8vw,75px);line-height:1.1}
-.gradient{
-  background:linear-gradient(90deg,#9b8cff,var(--cyan));
-  color:transparent;background-clip:text
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,13,27,.94);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
 }
-.hero p,.section-title p{color:var(--muted);margin:22px auto}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-section{padding:75px 0}
-.section-title{text-align:center;margin-bottom:40px}
-.section-title h2{font-size:35px}
-.about-grid{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:35px;align-items:center
+
+nav {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
-.about-grid p{color:var(--muted);margin:15px 0}
-.panel,.card{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:17px;padding:25px
+
+.logo {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg,var(--accent),var(--cyan));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
 }
-.feature{margin:18px 0}
-.feature span{color:var(--cyan);margin-right:10px}
-.community{background:#0b1221}
-.cards{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:20px
+
+.nav-links {
+  display: flex;
+  gap: 27px;
+  align-items: center;
 }
-.card{transition:.2s}
-.card:hover{transform:translateY(-5px);border-color:var(--accent)}
-.card .icon{font-size:30px}
-.card h3{margin:12px 0}
-.card p{color:var(--muted);font-size:14px}
-.ai-section{text-align:center}
-.chat{
-  max-width:650px;margin:25px auto;
-  background:var(--card);border:1px solid #8b7cff66;
-  border-radius:16px;overflow:hidden;text-align:left
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 14px;
+  transition: .2s;
 }
-.chat-head{
-  background:linear-gradient(110deg,var(--accent),#5867ef);
-  padding:15px;font-weight:bold
+
+.nav-links a:hover {
+  color: var(--cyan);
 }
-#messages{
-  height:270px;overflow-y:auto;padding:15px;
-  display:flex;flex-direction:column;gap:12px
+
+.btn {
+  display: inline-block;
+  padding: 12px 23px;
+  border-radius: 10px;
+  background: linear-gradient(110deg,var(--accent),#5867ef);
+  color: white;
+  font-weight: bold;
+  border: 1px solid transparent;
+  transition: .2s;
 }
-.msg{
-  max-width:85%;padding:11px 14px;border-radius:12px;
-  background:#202447;overflow-wrap:anywhere;font-size:14px
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px #8b7cff35;
 }
-.user{align-self:flex-end;background:#51428e}
-.ai{align-self:flex-start}
-.quick{
-  display:flex;gap:8px;flex-wrap:wrap;padding:10px;
-  background:#111a2d
+
+.outline {
+  background: transparent;
+  border-color: var(--border);
 }
-.quick button{
-  background:#202447;color:white;border:1px solid var(--border);
-  border-radius:20px;padding:6px 12px
+
+.menu {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 27px;
 }
-.chat-input{
-  display:flex;gap:8px;padding:12px;
-  background:#111a2d;border-top:1px solid var(--border)
+
+.hero {
+  min-height: 600px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 85px 15px;
+  background:
+    radial-gradient(ellipse at 50% 20%,#5146a044,transparent 65%);
 }
-.chat-input input{
-  flex:1;min-width:0;background:#080d1b;
-  color:white;border:1px solid var(--border);
-  border-radius:9px;padding:12px
+
+.tag {
+  display: inline-block;
+  padding: 6px 15px;
+  border: 1px solid #8b7cff66;
+  border-radius: 30px;
+  color: var(--cyan);
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
 }
-.chat-input button{
-  background:var(--accent);color:white;border:0;
-  border-radius:9px;padding:10px 16px
+
+h1 {
+  font-size: clamp(42px,8vw,78px);
+  line-height: 1.13;
 }
-.cta{
-  text-align:center;padding:55px 20px;
-  background:linear-gradient(120deg,#27245a,#102e43);
-  border-radius:20px
+
+.gradient {
+  background: linear-gradient(90deg,#a495ff,var(--cyan));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
 }
-.cta p{color:#c4cee1;margin:15px 0 25px}
-footer{
-  border-top:1px solid var(--border);
-  padding:30px 0;color:var(--muted);font-size:13px
+
+.hero p {
+  max-width: 650px;
+  color: var(--muted);
+  margin: 25px auto;
 }
-.footer{
-  display:flex;justify-content:space-between;
-  flex-wrap:wrap;gap:15px;align-items:center
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
 }
-.footer-links{display:flex;gap:18px}
-@media(max-width:760px){
-  .menu{display:block}
-  .nav-links{
-    display:none;position:absolute;top:70px;left:0;right:0;
-    padding:22px;background:#10182a;flex-direction:column
+
+section {
+  padding: 85px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title h2,
+.about-grid h2,
+.ai-section h2,
+.cta h2 {
+  font-size: clamp(28px,5vw,40px);
+  line-height: 1.25;
+}
+
+.section-title p,
+.about-grid p {
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.panel, .card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 27px;
+}
+
+.feature {
+  margin: 20px 0;
+}
+
+.feature span {
+  color: var(--cyan);
+  margin-right: 10px;
+}
+
+.feature p {
+  margin: 4px 0 0 29px;
+  font-size: 14px;
+}
+
+.community {
+  background: #0b1221;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.card {
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+}
+
+.card .icon {
+  font-size: 34px;
+}
+
+.card h3 {
+  margin: 14px 0 8px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.ai-section {
+  text-align: center;
+}
+
+.ai-description {
+  color: var(--muted);
+  margin: 12px 0 25px;
+}
+
+.chat {
+  max-width: 680px;
+  margin: 30px auto;
+  overflow: hidden;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid #8b7cff66;
+  border-radius: 20px;
+  box-shadow: 0 15px 50px #0004;
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 20px;
+  background: linear-gradient(110deg,#51428e,#273d70);
+}
+
+.bot-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #ffffff20;
+  border-radius: 50%;
+  font-size: 21px;
+}
+
+.chat-status {
+  font-size: 12px;
+  color: #bcefdc;
+}
+
+#messages {
+  height: 320px;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.msg {
+  max-width: 85%;
+  padding: 12px 15px;
+  border-radius: 13px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 14px;
+}
+
+.user {
+  align-self: flex-end;
+  background: #51428e;
+}
+
+.ai {
+  align-self: flex-start;
+  background: #202b43;
+}
+
+.typing {
+  color: var(--cyan);
+  font-size: 12px;
+  padding: 0 20px 10px;
+}
+
+.quick {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 13px;
+  background: #111a2d;
+  border-top: 1px solid var(--border);
+}
+
+.quick button {
+  background: #202447;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 7px 13px;
+  font-size: 12px;
+}
+
+.quick button:hover {
+  border-color: var(--cyan);
+}
+
+.chat-input {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+  background: #111a2d;
+  border-top: 1px solid var(--border);
+}
+
+.chat-input input {
+  flex: 1;
+  min-width: 0;
+  background: #080d1b;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px;
+  outline: none;
+}
+
+.chat-input input:focus {
+  border-color: var(--accent);
+}
+
+.chat-input button {
+  background: var(--accent);
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 20px;
+}
+
+.chat-input button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.chat-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 12px auto;
+  max-width: 650px;
+}
+
+.cta {
+  text-align: center;
+  padding: 60px 20px;
+  border-radius: 22px;
+  background: linear-gradient(120deg,#27245a,#102e43);
+}
+
+.cta p {
+  color: #c4cee1;
+  margin: 15px 0 25px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 30px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+@media(max-width:760px) {
+  .menu {
+    display: block;
   }
-  .nav-links.active{display:flex;align-items:flex-start}
-  .about-grid,.cards{grid-template-columns:1fr}
-  section{padding:55px 0}
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    padding: 22px 5%;
+    background: #10182a;
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .about-grid, .cards {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 60px 0;
+  }
+
+  .hero {
+    min-height: 520px;
+  }
+
+  #messages {
+    height: 300px;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
 }
 </style>
 </head>
@@ -164,214 +488,410 @@ footer{
 <body>
 
 <header>
- <div class="container">
-  <nav>
-   <a href="#home" class="logo">MANVEXA.</a>
-   <button class="menu" id="menuBtn" aria-label="Menu">☰</button>
-   <div class="nav-links" id="navLinks">
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#community">Community</a>
-    <a href="#ai">Manvexa AI</a>
-    <a href="#contact" class="btn">Get Started</a>
-   </div>
-  </nav>
- </div>
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo">MANVEXA.</a>
+
+      <button class="menu" id="menuBtn"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="navLinks">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#community">Community</a>
+        <a href="#ai">Manvexa AI</a>
+        <a href="#contact" class="btn">Get Started</a>
+      </div>
+    </nav>
+  </div>
 </header>
 
 <main>
 
 <section class="hero" id="home">
- <div class="container">
-  <span class="tag">A New Digital Experience</span>
-  <h1>Connect People.<br><span class="gradient">Create Change.</span></h1>
-  <p>
-   Welcome to MANVEXA — a platform for community,
-   knowledge, creativity and personal growth.
-  </p>
-  <div class="actions">
-   <a href="#community" class="btn">Explore Community →</a>
-   <a href="#about" class="btn outline">Discover MANVEXA</a>
+  <div class="container">
+    <span class="tag">INNOVATION • CONNECTION • GROWTH</span>
+
+    <h1>
+      Connect People.<br>
+      <span class="gradient">Create Change.</span>
+    </h1>
+
+    <p>
+      Welcome to MANVEXA — a modern digital platform
+      designed for community, knowledge, creativity
+      and meaningful opportunities.
+    </p>
+
+    <div class="actions">
+      <a href="#community" class="btn">Explore Community →</a>
+      <a href="#about" class="btn outline">Discover MANVEXA</a>
+    </div>
   </div>
- </div>
 </section>
 
 <section id="about">
- <div class="container about-grid">
-  <div>
-   <span class="tag">OUR VISION</span>
-   <h2>Technology with a <span class="gradient">Purpose.</span></h2>
-   <p>
-    MANVEXA aims to connect people, ideas and opportunities
-    through a modern digital platform.
-   </p>
-   <p>
-    Learn, connect, collaborate and grow together.
-   </p>
-   <a href="#community" class="btn">Explore Platform</a>
+  <div class="container about-grid">
+    <div>
+      <span class="tag">OUR VISION</span>
+
+      <h2>
+        Technology with a
+        <span class="gradient">Purpose.</span>
+      </h2>
+
+      <p>
+        MANVEXA aims to bring people, ideas and
+        opportunities together through technology.
+      </p>
+
+      <p>
+        Learn, connect, collaborate and grow
+        in one digital environment.
+      </p>
+
+      <br>
+      <a href="#community" class="btn">Explore Platform</a>
+    </div>
+
+    <div class="panel">
+      <div class="feature">
+        <span>✦</span><b>Innovation</b>
+        <p>Building better digital experiences.</p>
+      </div>
+
+      <div class="feature">
+        <span>◎</span><b>Connection</b>
+        <p>Bringing communities together.</p>
+      </div>
+
+      <div class="feature">
+        <span>↗</span><b>Growth</b>
+        <p>Encouraging learning and collaboration.</p>
+      </div>
+    </div>
   </div>
-  <div class="panel">
-   <div class="feature"><span>✦</span><b>Innovation</b><p>Better digital experiences.</p></div>
-   <div class="feature"><span>◎</span><b>Connection</b><p>Bringing communities together.</p></div>
-   <div class="feature"><span>↗</span><b>Growth</b><p>Learning and collaboration.</p></div>
-  </div>
- </div>
 </section>
 
 <section class="community" id="community">
- <div class="container">
-  <div class="section-title">
-   <span class="tag">EXPLORE MANVEXA</span>
-   <h2>One Platform. <span class="gradient">Many Possibilities.</span></h2>
-   <p>Discover what we are building.</p>
+  <div class="container">
+    <div class="section-title">
+      <span class="tag">EXPLORE MANVEXA</span>
+      <h2>One Platform. <span class="gradient">Many Possibilities.</span></h2>
+      <p>Discover the possibilities we are building.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="icon">🌐</div>
+        <h3>Community</h3>
+        <p>Share ideas, connect and collaborate.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon">👤</div>
+        <h3>User Profiles</h3>
+        <p>Represent your interests and digital identity.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon">🚀</div>
+        <h3>Opportunities</h3>
+        <p>Explore learning and professional growth.</p>
+      </article>
+    </div>
   </div>
-  <div class="cards">
-   <article class="card">
-    <div class="icon">🌐</div>
-    <h3>Community</h3>
-    <p>Share ideas, connect and collaborate.</p>
-   </article>
-   <article class="card">
-    <div class="icon">👤</div>
-    <h3>User Profiles</h3>
-    <p>Represent your interests and digital identity.</p>
-   </article>
-   <article class="card">
-    <div class="icon">🚀</div>
-    <h3>Opportunities</h3>
-    <p>Explore learning and growth opportunities.</p>
-   </article>
-  </div>
- </div>
 </section>
 
 <section class="ai-section" id="ai">
- <div class="container">
-  <span class="tag">INTELLIGENT ASSISTANT</span>
-  <h2>Meet <span class="gradient">Manvexa AI</span></h2>
-  <p style="color:var(--muted)">Your digital learning companion.</p>
+  <div class="container">
+    <span class="tag">INTELLIGENT ASSISTANT</span>
 
-  <div class="chat">
-   <div class="chat-head">🤖 MANVEXA AI</div>
-   <div id="messages" aria-live="polite">
-    <div class="msg ai">
-     Hello Boss! मैं MANVEXA AI हूँ।
-     HTML, CSS, Python और DSA के बारे में पूछो।
+    <h2>Meet <span class="gradient">Manvexa AI</span></h2>
+
+    <p class="ai-description">
+      Your digital learning and knowledge companion.
+    </p>
+
+    <div class="chat">
+
+      <div class="chat-head">
+        <div class="bot-icon">🤖</div>
+        <div>
+          <strong>MANVEXA AI</strong>
+          <div class="chat-status">● Assistant Preview</div>
+        </div>
+      </div>
+
+      <div id="messages" aria-live="polite"
+        aria-label="Chat conversation">
+        <div class="msg ai">
+          Welcome to Manvexa AI.
+
+          Ask me about HTML, CSS, Python,
+          JavaScript, DSA and technology.
+        </div>
+      </div>
+
+      <div class="typing" id="typing"
+        hidden>Assistant is thinking...</div>
+
+      <div class="quick">
+        <button type="button" data-question="What is HTML?">HTML</button>
+        <button type="button" data-question="What is CSS?">CSS</button>
+        <button type="button" data-question="What is Python?">Python</button>
+        <button type="button" data-question="What is DSA?">DSA</button>
+      </div>
+
+      <form class="chat-input" id="chatForm">
+        <input
+          id="message"
+          type="text"
+          maxlength="1000"
+          placeholder="Ask something..."
+          autocomplete="off"
+          aria-label="Type your message"
+          required>
+
+        <button type="submit" id="send">Send</button>
+      </form>
     </div>
-   </div>
-   <div class="quick">
-    <button data-question="HTML kya hai?">HTML</button>
-    <button data-question="CSS kya hai?">CSS</button>
-    <button data-question="Python kya hai?">Python</button>
-    <button data-question="DSA kya hai?">DSA</button>
-   </div>
-   <div class="chat-input">
-    <input id="message" placeholder="Kuch puchho..." aria-label="Message">
-    <button id="send">Send</button>
-   </div>
+
+    <p class="chat-note">
+      Current version: Demo assistant. Real AI responses
+      require a securely configured backend.
+    </p>
   </div>
-  <span class="tag">Demo AI — Secure API Integration Coming Soon</span>
- </div>
 </section>
 
 <section id="contact">
- <div class="container">
-  <div class="cta">
-   <h2>Let's Build the <span class="gradient">Future.</span></h2>
-   <p>Every great platform starts with an idea. Join the journey.</p>
-   <a href="#home" class="btn">Explore MANVEXA →</a>
+  <div class="container">
+    <div class="cta">
+      <h2>Let's Build the <span class="gradient">Future.</span></h2>
+
+      <p>
+        Every great platform starts with an idea.
+        Join the MANVEXA journey.
+      </p>
+
+      <a href="#home" class="btn">Explore MANVEXA →</a>
+    </div>
   </div>
- </div>
 </section>
 
 </main>
 
 <footer>
- <div class="container footer">
-  <div><a href="#home" class="logo">MANVEXA.</a><p>Connect People. Create Change.</p></div>
-  <div class="footer-links">
-   <a href="#home">Home</a>
-   <a href="#about">About</a>
-   <a href="#community">Community</a>
+  <div class="container footer">
+
+    <div>
+      <a href="#home" class="logo">MANVEXA.</a>
+      <p>Connect People. Create Change.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#community">Community</a>
+    </div>
+
+    <p>
+      © <span id="year"></span> MANVEXA.
+      All rights reserved.
+    </p>
+
   </div>
-  <p>© <span id="year"></span> MANVEXA. All rights reserved.</p>
- </div>
 </footer>
 
 <script>
+"use strict";
+
 const $ = id => document.getElementById(id);
 
-// MOBILE MENU
-$("menuBtn").addEventListener("click", () => {
-  $("navLinks").classList.toggle("active");
+// MOBILE NAVIGATION
+
+const menuBtn = $("menuBtn");
+const navLinks = $("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("active");
+  menuBtn.setAttribute("aria-expanded", String(isOpen));
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () =>
-    $("navLinks").classList.remove("active")
-  );
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menuBtn.setAttribute("aria-expanded", "false");
+  });
 });
 
-// AI CHAT
-function reply(text) {
-  const m = text.toLowerCase();
+// CHAT ELEMENTS
 
-  if (/hello|hi|namaste/.test(m))
-    return "Hello Boss! Aaj kya seekhna hai?";
-  if (m.includes("html"))
-    return "HTML website ka structure banata hai.";
-  if (m.includes("css"))
-    return "CSS website ko design aur styling deta hai.";
-  if (m.includes("python"))
-    return "Python ek programming language hai jo AI aur automation mein use hoti hai.";
-  if (m.includes("javascript") || m === "js")
-    return "JavaScript website mein functionality add karta hai.";
-  if (m.includes("dsa"))
-    return "DSA ka matlab Data Structures and Algorithms hai.";
-  if (m.includes("manvexa"))
-    return "MANVEXA ek digital platform hai. Connect People. Create Change.";
-  if (m.includes("earn") || m.includes("paisa"))
-    return "Coding skills se real projects banao aur professional services offer karo.";
-  if (m.includes("help"))
-    return "Main HTML, CSS, Python aur DSA ke basic questions mein help kar sakta hoon.";
-  if (m.includes("thank"))
-    return "You're welcome Boss! Keep learning and growing.";
+const messages = $("messages");
+const input = $("message");
+const sendBtn = $("send");
+const typing = $("typing");
 
-  return "Achha sawal hai Boss! Abhi main basic questions ka jawab de sakta hoon.";
-}
+// IMPORTANT:
+// Leave empty for demo mode.
+// For real AI, configure a secure HTTPS backend endpoint.
+// Never place Gemini/OpenAI secret API keys here.
+
+const CHAT_API_URL = "";
+
+// MESSAGE DISPLAY
 
 function addMessage(text, sender) {
   const bubble = document.createElement("div");
+
   bubble.className = "msg " + sender;
+
+  // textContent prevents HTML/script injection.
   bubble.textContent = text;
-  $("messages").appendChild(bubble);
-  $("messages").scrollTop = $("messages").scrollHeight;
+
+  messages.appendChild(bubble);
+  messages.scrollTop = messages.scrollHeight;
 }
 
-function sendMessage(value) {
-  const input = $("message");
-  const text = (value || input.value).trim();
-  if (!text) return;
+// DEMO RESPONSE
+// This is a basic demonstration, not a real AI model.
+
+function demoReply(text) {
+  const m = text.toLowerCase();
+
+  if (/hello|hi|namaste/.test(m))
+    return "Hello! Welcome to MANVEXA. How can I help you?";
+
+  if (m.includes("html"))
+    return "HTML stands for HyperText Markup Language. It provides the structure of a webpage.";
+
+  if (m.includes("css"))
+    return "CSS stands for Cascading Style Sheets. It controls website design, colors and layout.";
+
+  if (m.includes("python"))
+    return "Python is a versatile programming language used in AI, automation, data science and software development.";
+
+  if (m.includes("javascript") || m === "js")
+    return "JavaScript adds interactive functionality to websites and web applications.";
+
+  if (m.includes("dsa"))
+    return "DSA stands for Data Structures and Algorithms. It helps solve programming problems efficiently.";
+
+  if (m.includes("manvexa"))
+    return "MANVEXA is a digital platform built around community, knowledge and growth.";
+
+  if (m.includes("thank"))
+    return "You're welcome! Keep learning and growing.";
+
+  if (m.includes("help"))
+    return "I can answer basic questions about HTML, CSS, Python, JavaScript and DSA in demo mode.";
+
+  return "Thank you for your question. This is the Manvexa demo assistant. Real AI integration is coming through a secure backend.";
+}
+
+// REAL AI BACKEND CONNECTION
+
+async function getAIReply(text) {
+
+  if (!CHAT_API_URL) {
+    await new Promise(resolve => setTimeout(resolve, 450));
+    return demoReply(text);
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+
+  try {
+    const response = await fetch(CHAT_API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      credentials: "omit",
+      signal: controller.signal,
+      body: JSON.stringify({ message: text })
+    });
+
+    if (!response.ok) {
+      throw new Error("AI service unavailable.");
+    }
+
+    const data = await response.json();
+
+    if (typeof data.reply !== "string" || !data.reply.trim()) {
+      throw new Error("Invalid AI response.");
+    }
+
+    return data.reply.slice(0, 5000);
+
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+// SEND MESSAGE
+
+let isSending = false;
+
+async function sendMessage(value) {
+
+  const text = String(value || "").trim();
+
+  if (!text || isSending) return;
+
+  if (text.length > 1000) {
+    addMessage("Please keep your message under 1000 characters.", "ai");
+    return;
+  }
+
+  isSending = true;
+  sendBtn.disabled = true;
 
   addMessage(text, "user");
-  input.value = "";
 
-  setTimeout(() => addMessage(reply(text), "ai"), 250);
+  input.value = "";
+  typing.hidden = false;
+
+  try {
+    const answer = await getAIReply(text);
+    addMessage(answer, "ai");
+
+  } catch (error) {
+    addMessage(
+      "Sorry, the assistant is temporarily unavailable. Please try again later.",
+      "ai"
+    );
+
+  } finally {
+    typing.hidden = true;
+    isSending = false;
+    sendBtn.disabled = false;
+    input.focus();
+    messages.scrollTop = messages.scrollHeight;
+  }
 }
 
-$("send").addEventListener("click", () => sendMessage());
+// FORM SUBMISSION
 
-$("message").addEventListener("keydown", e => {
-  if (e.key === "Enter") sendMessage();
+$("chatForm").addEventListener("submit", event => {
+  event.preventDefault();
+  sendMessage(input.value);
 });
+
+// QUICK QUESTIONS
 
 document.querySelectorAll("[data-question]").forEach(button => {
-  button.addEventListener("click", () =>
-    sendMessage(button.dataset.question)
-  );
+  button.addEventListener("click", () => {
+    sendMessage(button.dataset.question);
+  });
 });
 
+// AUTOMATIC COPYRIGHT YEAR
+
 $("year").textContent = new Date().getFullYear();
+
 </script>
 
 </body>
