@@ -1,57 +1,38 @@
-MANVEXA – Student Management System
+# MANVEXA
 
-About This Project
+MANVEXA is a student management web project designed to organize student records, profiles, and basic workflows in a simple, structured interface.
 
-MANVEXA is a student management project designed to help manage student records in a simple and organized way.
+**Live Demo:** https://sayush0148-tech.github.io/shady-werewolf/  
+**Status:** Under Development
 
-Project Objective
+## Objective
 
-The main objective of MANVEXA is to make student record management easier, faster, and more organized.
+Make student record management easier to browse, maintain, and organize without heavy setup during early development.
 
-Features
+## Current Features
 
-- Student record management
-- Simple and user-friendly design
-- Organized student information
-- Easy project structure
+- Student record overview and structured layout
+- Responsive entry point (`index.html`) for browser viewing
+- Modular project structure for iterative feature additions
 
-Technologies Used
+## Tech Stack
 
-- Add the programming languages and technologies used in this project.
+Update the bracketed items below to match what is currently active in the repository:
 
-How to Run
+- **Frontend:** HTML5, CSS3, JavaScript (update if using a framework)
+- **Authentication / Backend:** `[Supabase / None yet — client-side prototype]`
+- **Hosting & CI:** GitHub Pages, GitHub
+- **Editor:** Visual Studio Code
 
-1. Download or clone this repository.
-2. Open the project folder.
-3. Follow the setup instructions for the project files.
+## How to Run Locally
 
-Example Use
+1. Clone the repository:
+   ```bash
+   git clone [https://github.com/sayush0148-tech/shady-werewolf.git](https://github.com/sayush0148-tech/shady-werewolf.git)
+   cd shady-werewolf
+shady-werewolf/
+├── index.html          # Main entry page
+├── README.md           # Project documentation
+└── [auth / assets]     # Additional HTML, CSS, JS, or profile files
 
-MANVEXA can be used as a basic student record management system to organize student information.
-
-Project Information
-
-- Project Name: MANVEXA
-- Project Type: Student Management System
-- Project Status: Under Development
-
-Development Tools
-
-- GitHub
-- Visual Studio Code (if used)
-
-Future Improvements
-
-- Add more student management features.
-- Improve the user interface.
-- Add secure data storage.
-- Make the system more reliable and user-friendly.
-
-Author
-
-Developed as a personal software project.
-
----
-
-MANVEXA – Making Student Management Simple.
 
