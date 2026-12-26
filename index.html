@@ -345,7 +345,28 @@
         messagesContainer.scrollTop = messagesContainer.scrollHeight;
       }
 
-      function getAiResponse(query) {
+      function  const SUPABASE_URL = "https://asioalmcnifhstctzenk.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_UXEZlMZLe1u3tyGbrcaPmw_agQty_P2";
+
+async function getApiResponse(query) {
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/chat`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": SUPABASE_PUBLISHABLE_KEY,
+      "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+    },
+    body: JSON.stringify({ query })
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(`Supabase error (${response.status}): ${errorText}`);
+  }
+
+  return await response.json();
+}
+ {
         const q = query.toLowerCase();
         if (q.includes("rag") || q.includes("retrieval")) {
           return "RAG (Retrieval-Augmented Generation) operates via a 4-step architecture: Retrieval (Hybrid vector + sparse search), Augmentation (Prompt injection & reranking), Generation (LLM execution within window limits), and Iteration (Feedback loops).";
