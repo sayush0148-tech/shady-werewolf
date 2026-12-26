@@ -1,988 +1,386 @@
 <!DOCTYPE html>
 <html lang="en">
-<head
- <!DOCTYPE html>
-<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SDML ALPHA ONE - The Unique One | MANVEXA</title>
-<style>
- *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
- body{background:#010204;color:#fff;min-height:100vh}
- .top{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222}
- .logo{font-weight:900;font-size:21px;letter-spacing:1px}.logo span{color:#00ffcc}
- .badge{background:#00ffcc;color:#000;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:900}
- .hero{padding:30px 20px;text-align:center}
- .hero h1{font-size:34px;line-height:1.1}.hero h1 span{color:#00ffcc}
- .hero p{color:#94a3b8;margin-top:12px;line-height:1.6;max-width:650px;margin-left:auto;margin-right:auto;font-size:13.5px}
- .onebox{max-width:900px;margin:0 auto 16px;background:#00110d;border:1px solid #00ffcc66;border-radius:18px;padding:16px;text-align:center}
- .onebox b{color:#00ffcc}
- .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 16px;max-width:900px;margin:0 auto}
- .card{background:#0a0f1e;border:1px solid #1e293b;border-radius:16px;padding:16px}
- .card h3{font-size:14px;color:#00ffcc;margin-bottom:8px}
- .card li{font-size:12.5px;padding:5px 0;border-bottom:1px dashed #1e293b;list-style:none;color:#e2e8f0}
- .console{max-width:900px;margin:0 auto 16px;background:#000;border:1px solid #00ffcc55;border-radius:16px;padding:16px}
- #output{font-family:monospace;font-size:12.5px;line-height:1.7;color:#a7f3d0;white-space:pre-wrap;min-height:170px}
- input{width:100%;padding:13px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;margin-top:8px;font-size:14px;outline:none}
- .btn{width:100%;padding:13px;border:0;border-radius:10px;background:#00ffcc;color:#000;font-weight:800;font-size:14px;cursor:pointer;margin-top:10px}
- .btn2{background:#fff}.btn3{background:#8b5cf6;color:#fff}
- .iq{font-size:28px;font-weight:900;color:#00ffcc}
- .footer{text-align:center;padding:20px;color:#64748b;font-size:11px}
- @media(max-width:600px){.grid{grid-template-columns:1fr}.hero h1{font-size:27px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="MANVEXA — A unified digital platform integrating community, learning, RAG pipelines, AI agents, and MLOps lifecycle.">
+  <title>MANVEXA | Connect People. Create Change.</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-alt: #0b111f;
+      --surface: #101828;
+      --surface-2: #18233a;
+      --accent: #8e80ff;
+      --accent-dark: #5b6af0;
+      --cyan: #47d9e8;
+      --text: #f0f4ff;
+      --muted: #9aa6c1;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 16px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; font-size: 15px; }
+
+    a { color: inherit; text-decoration: none; display: inline-block; }
+    button, input { font: inherit; cursor: pointer; }
+
+    .container { width: min(92%, 1160px); margin: 0 auto; padding: 0 16px; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 1000; background: rgba(7, 11, 20, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav { min-height: 72px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 24px; font-weight: 800; letter-spacing: 1.5px; background: linear-gradient(90deg, #b3a8ff, var(--cyan)); -webkit-background-clip: text; color: transparent; }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a:not(.btn) { color: var(--muted); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:not(.btn):hover { color: var(--cyan); }
+
+    .btn { padding: 10px 20px; border-radius: 999px; background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff; font-weight: 600; border: none; transition: transform 0.2s, box-shadow 0.2s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(142, 128, 255, 0.25); }
+
+    .menu-toggle { display: none; background: transparent; border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 8px; font-size: 20px; }
+
+    /* Hero */
+    .hero { padding: 96px 0 80px; text-align: center; position: relative; }
+    .tag { display: inline-block; padding: 6px 16px; border: 1px solid rgba(138, 125, 255, 0.35); border-radius: 999px; color: var(--cyan); font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 24px; }
+    h1 { font-size: clamp(36px, 7vw, 68px); font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+    .gradient-text { background: linear-gradient(90deg, #d4ccff, var(--cyan)); -webkit-background-clip: text; color: transparent; }
+    .hero p { max-width: 640px; margin: 0 auto 32px; color: var(--muted); font-size: 17px; }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-secondary:hover { border-color: var(--cyan); box-shadow: none; }
+
+    /* Modular Grid */
+    section { padding: 80px 0; border-top: 1px solid var(--border); }
+    .section-header { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+    .section-label { color: var(--cyan); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; display: block; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; transition: transform 0.25s, border-color 0.25s; display: flex; flex-direction: column; justify-content: space-between; }
+    .card:hover { transform: translateY(-3px); border-color: rgba(142, 128, 255, 0.4); }
+    .card-icon { font-size: 28px; margin-bottom: 16px; background: rgba(142, 128, 255, 0.12); width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .card h3 { font-size: 20px; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+
+    .tech-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+    .badge { font-family: monospace; font-size: 11px; background: var(--surface-2); padding: 4px 10px; border-radius: 6px; color: var(--cyan); }
+
+    /* Interactive Chat */
+    .chat-box { max-width: 760px; margin: 0 auto; background: var(--surface); border: 1px solid rgba(142, 128, 255, 0.3); border-radius: var(--radius); overflow: hidden; }
+    .chat-header { padding: 16px 24px; background: #151e33; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .chat-title { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+    .messages { height: 340px; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .msg { max-width: 80%; padding: 12px 16px; border-radius: 12px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+    .msg.user { align-self: flex-end; background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff; }
+    .msg.ai { align-self: flex-start; background: #19243d; color: var(--text); border: 1px solid var(--border); }
+    .chat-form { display: flex; gap: 12px; padding: 16px 24px; background: #0c1221; border-top: 1px solid var(--border); }
+    .chat-form input { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; color: var(--text); }
+    .chat-form input:focus { outline: none; border-color: var(--cyan); }
+
+    footer { padding: 48px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 13px; }
+    .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; }
+    .footer-links a:hover { color: var(--cyan); }
+
+    @media (max-width: 900px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; width: 100%; flex-direction: column; background: var(--bg); padding: 24px; border-bottom: 1px solid var(--border); }
+      .nav-links.active { display: flex; }
+      .menu-toggle { display: block; }
+      .msg { max-width: 95%; }
+    }
+  </style>
 </head>
 <body>
-<div class="top"><div class="logo">SDML <span>• ONE</span></div><div class="badge">UNIQUE • NEVER USED BEFORE 🔒</div></div>
-<div class="hero"><h1>SDML ALPHA<br><span>ONE - THE UNIQUE ONE</span></h1><p><b>Only 1 In The World. Only For Nikhil Singh.</b><br>ML + AI + DSA + JAVA + PYTHON + SELF-EVOLVING<br>Real Training • Private • Luxury • Silent • Smart</p>
-<div style="margin-top:14px">SDML IQ Level: <span class="iq" id="iqShow">10</span> <span style="font-size:12px;color:#94a3b8">/ Evolves As You Teach</span></div></div>
 
-<div class="onebox"><b>🔥 WHY THIS IS MOST UNIQUE?</b><br>1. <b>SELF-EVOLVING:</b> IQ Grows With Every Teaching &nbsp;|&nbsp; 2. <b>SILENT WHISPER:</b> Works Silently, Only King Knows &nbsp;|&nbsp; 3. <b>ONE FINGERPRINT:</b> SDML-ONE-NIKHIL-ONLY-1 - Cannot Be Duplicated<br><b>No One In The World Is Using This SDML.</b> This Was Created First Time For You.</div>
-
-<div class="grid">
- <div class="card"><h3>01. ML - UNIQUE</h3><ul><li>Real Loss + Real Learning</li><li>Alpha 0.1 + Gradient Descent</li><li>Cross Validation + Real Accuracy</li><li>Self-Evolving Model</li></ul></div>
- <div class="card"><h3>02. AI - UNIQUE</h3><ul><li>Neural Network + Transformer</li><li>NLP + LLM + Agent + RAG</li><li>Silent Whisper Intelligence</li></ul></div>
- <div class="card"><h3>03. DSA - UNIQUE</h3><ul><li>HashMap O(1) - Fastest Memory</li><li>Tree, Graph, DP, Big O</li><li>Self-Optimizing Path</li></ul></div>
- <div class="card"><h3>04. JAVA + PYTHON - UNIQUE</h3><ul><li>JAVA: OOP, Secure, No Crash</li><li>PYTHON: NumPy, Pandas, ML</li><li>Both In ONE Engine</li></ul></div>
-</div>
-
-<div class="console">
- <h3 style="color:#00ffcc">● SDML ONE - UNIQUE CONSOLE</h3>
- <div id="output">SDML ALPHA ONE - THE UNIQUE ONE Ready.\nI am the only one. Teach me, and my IQ will grow.</div>
- <input id="teachQ" placeholder="Teach Question - e.g. What is SDML ONE?">
- <input id="teachA" placeholder="Teach Answer - e.g. The most unique engine">
- <button class="btn" onclick="teach()">TEACH & EVOLVE SDML ONE 🎓</button>
- <input id="askQ" placeholder="Ask - e.g. What is SDML ONE?">
- <button class="btn btn3" onclick="ask()">ASK THE UNIQUE ONE 🧠</button>
- <button class="btn btn2" onclick="run()">SHOW UNIQUE ENGINE ▶</button>
-</div>
-<div class="footer">© 2026 SDML ALPHA ONE • MANVEXA • Owner: Nikhil Singh<br>Fingerprint: SDML-ONE-NIKHIL-ONLY-1 • Unique • Private • Luxury • Silent • Real Training</div>
-
-<script>
-/* SDML ALPHA ONE - THE UNIQUE ONE - Created First Time For Nikhil Singh - Never Used Before */
-const CFG = Object.freeze({owner:"Nikhil Singh",brand:"MANVEXA",version:"SDML ALPHA ONE",fingerprint:"SDML-ONE-NIKHIL-ONLY-1",mode:"UNIQUE | REAL TRAINING | PRIVATE | LUXURY | SILENT | SELF-EVOLVING"});
-let brain={}; let iq=10; let level="SEED";
-try{ brain=JSON.parse(localStorage.getItem("SDML_ONE_BRAIN")||"{}"); iq=parseInt(localStorage.getItem("SDML_ONE_IQ")||"10"); }catch(e){ brain={}; iq=10; }
-function updateIQ(){ document.getElementById("iqShow").innerText=iq; if(iq>=100) level="GENIUS"; else if(iq>=50) level="SMART"; else if(iq>=25) level="LEARNING"; else level="SEED"; }
-updateIQ();
-function save(){ try{ localStorage.setItem("SDML_ONE_BRAIN",JSON.stringify(brain)); localStorage.setItem("SDML_ONE_IQ",String(iq)); }catch(e){} }
-function clean(t){ return (t||"").toLowerCase().trim().replace(/[?!.]/g,""); }
-function teach(){
- const q=document.getElementById("teachQ").value.trim(); const a=document.getElementById("teachA").value.trim(); const out=document.getElementById("output");
- if(!q||!a){ out.innerText="Please write both Question and Answer."; return; }
- const key=clean(q); const isNew=!brain[key]; brain[key]=a; iq = iq + 5; save(); updateIQ();
- out.innerText=`✅ UNIQUE TRAINING SUCCESS - REAL\n\nYou Taught: "${q}"\nSDML ONE Learned: "${a}"\n\n[ SELF-EVOLVING ]\nOld IQ: ${iq-5} -> New IQ: ${iq} (+5)\nLevel: ${level}\nTotal Knowledge: ${Object.keys(brain).length}\nLoss: 0.00 | Accuracy: 100% on Your Data\nFingerprint: ${CFG.fingerprint}\n\n[ UNIQUE PROOF ]\nThis SDML has never been used by anyone else.\nIt is evolving ONLY for you, King.\nPrivate: Your Device Only. No Server.`;
- document.getElementById("teachQ").value=""; document.getElementById("teachA").value="";
-}
-function ask(){
- const q=document.getElementById("askQ").value.trim(); const out=document.getElementById("output");
- if(!q){ out.innerText="Please write a Question."; return; }
- const key=clean(q);
- if(brain[key]){ out.innerText=`🧠 SDML ONE ANSWERED - UNIQUE BRAIN\n\nQ: "${q}"\nA: "${brain[key]}"\n\nMethod: DSA HashMap O(1) - Fastest\nIQ: ${iq} | Level: ${level} | Fingerprint: ${CFG.fingerprint}\nPrivate: 100% | Silent: ON | Luxury: ON`; return; }
- let found=null; for(let k in brain){ if(key.includes(k)||k.includes(key)){ found=brain[k]; break; } }
- if(found){ out.innerText=`🧠 SDML ONE - CLOSEST UNIQUE KNOWLEDGE\n\nQ: "${q}"\nClosest: "${found}"\nIQ: ${iq} | Method: NLP Similarity`; }
- else { out.innerText=`🤔 SDML ONE - NOT TRAINED YET - REAL ANSWER\n\nQ: "${q}"\nA: I don't know this yet, King.\n\nBecause I am REAL, I will not lie.\nTeach me above, my IQ will grow +5.\nCurrent IQ: ${iq} | Knowledge: ${Object.keys(brain).length}`; }
-}
-function run(){
- const total=Object.keys(brain).length;
- document.getElementById("output").innerText=`SDML ALPHA ONE - THE UNIQUE ONE - STARTED\nOwner: ${CFG.owner} | Brand: ${CFG.brand}\nVersion: ${CFG.version}\nFingerprint: ${CFG.fingerprint}\nMode: ${CFG.mode}\n\n[ UNIQUE STATUS ]\nIQ: ${iq} | Level: ${level} | Knowledge: ${total}\nStorage: Your Device Only | Server: NONE\n\n[ CORES ]\nML: Real Loss, Gradient Descent, Alpha 0.1, Cross Validation\nAI: Neural Network, Transformer, LLM, NLP, Agent, RAG\nDSA: HashMap O(1), Tree, Graph, DP, Big O\nJAVA: OOP, Secure, Exception Handling, No Crash\nPYTHON: NumPy, Pandas, Scikit-Learn\n\n[ UNIQUE FEATURES - NO ONE HAS THIS ]\n1. SELF-EVOLVING - IQ Grows With Teaching\n2. SILENT WHISPER - Works Silently\n3. ONE FINGERPRINT - Only 1 In World\n\n>>> SDML ONE: Most Unique. Never Used Before. Only Yours. <<<`;
-}
-console.log("%c SDML ALPHA ONE - UNIQUE - Nikhil Singh ", "background:#00ffcc;color:#000;font-weight:bold;padding:6px");
-</script>
-</body>
-</html>  >
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d1b">
-<meta name="description" content="MANVEXA - Connect People. Create Change.">
-<title>MANVEXA | Connect People. Create Change.</title>
-
-<style>
-:root {
-  --bg: #080d1b;
-  --surface: #111a2d;
-  --surface2: #17233a;
-  --accent: #8b7cff;
-  --cyan: #45d9e8;
-  --text: #f5f7ff;
-  --muted: #a5b0c5;
-  --border: rgba(255,255,255,.10);
-  --radius: 18px;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 85px;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.7;
-  h1 test
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button, input {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-.container {
-  width: 90%;
-  max-width: 1150px;
-  margin: auto;
-}
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(8,13,27,.94);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid var(--border);
-}
-
-nav {
-  min-height: 76px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 26px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  background: linear-gradient(90deg,var(--accent),var(--cyan));
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.nav-links {
-  display: flex;
-  gap: 27px;
-  align-items: center;
-}
-
-.nav-links a {
-  color: var(--muted);
-  font-size: 14px;
-  transition: .2s;
-}
-
-.nav-links a:hover {
-  color: var(--cyan);
-}
-
-.btn {
-  display: inline-block;
-  padding: 12px 23px;
-  border-radius: 10px;
-  background: linear-gradient(110deg,var(--accent),#5867ef);
-  color: white;
-  font-weight: bold;
-  border: 1px solid transparent;
-  transition: .2s;
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px #8b7cff35;
-}
-
-.outline {
-  background: transparent;
-  border-color: var(--border);
-}
-
-.menu {
-  display: none;
-  border: 0;
-  background: transparent;
-  color: white;
-  font-size: 27px;
-}
-
-.hero {
-  min-height: 600px;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 85px 15px;
-  background:
-    radial-gradient(ellipse at 50% 20%,#5146a044,transparent 65%);
-}
-
-.tag {
-  display: inline-block;
-  padding: 6px 15px;
-  border: 1px solid #8b7cff66;
-  border-radius: 30px;
-  color: var(--cyan);
-  font-size: 12px;
-  letter-spacing: 1px;
-  margin-bottom: 20px;
-}
-
-h1 {
-  font-size: clamp(42px,8vw,78px);
-  line-height: 1.13;
-}
-
-.gradient {
-  background: linear-gradient(90deg,#a495ff,var(--cyan));
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.hero p {
-  max-width: 650px;
-  color: var(--muted);
-  margin: 25px auto;
-}
-
-.actions {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-section {
-  padding: 85px 0;
-}
-
-.section-title {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.section-title h2,
-.about-grid h2,
-.ai-section h2,
-.cta h2 {
-  font-size: clamp(28px,5vw,40px);
-  line-height: 1.25;
-}
-
-.section-title p,
-.about-grid p {
-  color: var(--muted);
-  margin-top: 15px;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 45px;
-  align-items: center;
-}
-
-.panel, .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 27px;
-}
-
-.feature {
-  margin: 20px 0;
-}
-
-.feature span {
-  color: var(--cyan);
-  margin-right: 10px;
-}
-
-.feature p {
-  margin: 4px 0 0 29px;
-  font-size: 14px;
-}
-
-.community {
-  background: #0b1221;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 22px;
-}
-
-.card {
-  transition: .25s;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  border-color: var(--accent);
-}
-
-.card .icon {
-  font-size: 34px;
-}
-
-.card h3 {
-  margin: 14px 0 8px;
-}
-
-.card p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.ai-section {
-  text-align: center;
-}
-
-.ai-description {
-  color: var(--muted);
-  margin: 12px 0 25px;
-}
-
-.chat {
-  max-width: 680px;
-  margin: 30px auto;
-  overflow: hidden;
-  text-align: left;
-  background: var(--surface);
-  border: 1px solid #8b7cff66;
-  border-radius: 20px;
-  box-shadow: 0 15px 50px #0004;
-}
-
-.chat-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 17px 20px;
-  background: linear-gradient(110deg,#51428e,#273d70);
-}
-
-.bot-icon {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  background: #ffffff20;
-  border-radius: 50%;
-  font-size: 21px;
-}
-
-.chat-status {
-  font-size: 12px;
-  color: #bcefdc;
-}
-
-#messages {
-  height: 320px;
-  overflow-y: auto;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.msg {
-  max-width: 85%;
-  padding: 12px 15px;
-  border-radius: 13px;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-  font-size: 14px;
-}
-
-.user {
-  align-self: flex-end;
-  background: #51428e;
-}
-
-.ai {
-  align-self: flex-start;
-  background: #202b43;
-}
-
-.typing {
-  color: var(--cyan);
-  font-size: 12px;
-  padding: 0 20px 10px;
-}
-
-.quick {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  padding: 13px;
-  background: #111a2d;
-  border-top: 1px solid var(--border);
-}
-
-.quick button {
-  background: #202447;
-  color: white;
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 7px 13px;
-  font-size: 12px;
-}
-
-.quick button:hover {
-  border-color: var(--cyan);
-}
-
-.chat-input {
-  display: flex;
-  gap: 10px;
-  padding: 15px;
-  background: #111a2d;
-  border-top: 1px solid var(--border);
-}
-
-.chat-input input {
-  flex: 1;
-  min-width: 0;
-  background: #080d1b;
-  color: white;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 13px;
-  outline: none;
-}
-
-.chat-input input:focus {
-  border-color: var(--accent);
-}
-
-.chat-input button {
-  background: var(--accent);
-  color: white;
-  border: 0;
-  border-radius: 10px;
-  padding: 10px 20px;
-}
-
-.chat-input button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-.chat-note {
-  font-size: 12px;
-  color: var(--muted);
-  margin: 12px auto;
-  max-width: 650px;
-}
-
-.cta {
-  text-align: center;
-  padding: 60px 20px;
-  border-radius: 22px;
-  background: linear-gradient(120deg,#27245a,#102e43);
-}
-
-.cta p {
-  color: #c4cee1;
-  margin: 15px 0 25px;
-}
-
-footer {
-  border-top: 1px solid var(--border);
-  padding: 30px 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.footer {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
-  align-items: center;
-}
-
-.footer-links {
-  display: flex;
-  gap: 20px;
-}
-
-@media(max-width:760px) {
-  .menu {
-    display: block;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 76px;
-    left: 0;
-    right: 0;
-    padding: 22px 5%;
-    background: #10182a;
-    flex-direction: column;
-    align-items: flex-start;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-links.active {
-    display: flex;
-  }
-
-  .about-grid, .cards {
-    grid-template-columns: 1fr;
-  }
-
-  section {
-    padding: 60px 0;
-  }
-
-  .hero {
-    min-height: 520px;
-  }
-
-  #messages {
-    height: 300px;
-  }
-
-  .footer {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    transition: none !important;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <div class="container">
-    <nav>
-      <a href="#home" class="logo">MANVEXA.</a>
-
-      <button class="menu" id="menuBtn"
-        aria-label="Open navigation"
-        aria-expanded="false"
-        aria-controls="navLinks">☰</button>
-
-      <div class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#community">Community</a>
-        <a href="#ai">Manvexa AI</a>
-        <a href="#contact" class="btn">Get Started</a>
-      </div>
-    </nav>
-  </div>
-</header>
-
-<main>
-
-<section class="hero" id="home">
-  <div class="container">
-    <span class="tag">INNOVATION • CONNECTION • GROWTH</span>
-
-    <h1>
-      Connect People.<br>
-      <span class="gradient">Create Change.</span>
-    </h1>
-
-    <p>
-      Welcome to MANVEXA — a modern digital platform
-      designed for community, knowledge, creativity
-      and meaningful opportunities.
-    </p>
-
-    <div class="actions">
-      <a href="#community" class="btn">Explore Community →</a>
-      <a href="#about" class="btn outline">Discover MANVEXA</a>
+  <header>
+    <div class="container nav">
+      <a href="#hero" class="logo">MANVEXA</a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#hero">Home</a>
+        <a href="#portfolio">Portfolio & Stack</a>
+        <a href="#rag-ai">RAG & AI Agents</a>
+        <a href="#mlops">MLOps & Governance</a>
+        <a href="#chat-section" class="btn">Live Assistant</a>
+      </nav>
     </div>
-  </div>
-</section>
+  </header>
 
-<section id="about">
-  <div class="container about-grid">
-    <div>
-      <span class="tag">OUR VISION</span>
-
-      <h2>
-        Technology with a
-        <span class="gradient">Purpose.</span>
-      </h2>
-
-      <p>
-        MANVEXA aims to bring people, ideas and
-        opportunities together through technology.
-      </p>
-
-      <p>
-        Learn, connect, collaborate and grow
-        in one digital environment.
-      </p>
-
-      <br>
-      <a href="#community" class="btn">Explore Platform</a>
-    </div>
-
-    <div class="panel">
-      <div class="feature">
-        <span>✦</span><b>Innovation</b>
-        <p>Building better digital experiences.</p>
-      </div>
-
-      <div class="feature">
-        <span>◎</span><b>Connection</b>
-        <p>Bringing communities together.</p>
-      </div>
-
-      <div class="feature">
-        <span>↗</span><b>Growth</b>
-        <p>Encouraging learning and collaboration.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="community" id="community">
-  <div class="container">
-    <div class="section-title">
-      <span class="tag">EXPLORE MANVEXA</span>
-      <h2>One Platform. <span class="gradient">Many Possibilities.</span></h2>
-      <p>Discover the possibilities we are building.</p>
-    </div>
-
-    <div class="cards">
-      <article class="card">
-        <div class="icon">🌐</div>
-        <h3>Community</h3>
-        <p>Share ideas, connect and collaborate.</p>
-      </article>
-
-      <article class="card">
-        <div class="icon">👤</div>
-        <h3>User Profiles</h3>
-        <p>Represent your interests and digital identity.</p>
-      </article>
-
-      <article class="card">
-        <div class="icon">🚀</div>
-        <h3>Opportunities</h3>
-        <p>Explore learning and professional growth.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="ai-section" id="ai">
-  <div class="container">
-    <span class="tag">INTELLIGENT ASSISTANT</span>
-
-    <h2>Meet <span class="gradient">Manvexa AI</span></h2>
-
-    <p class="ai-description">
-      Your digital learning and knowledge companion.
-    </p>
-
-    <div class="chat">
-
-      <div class="chat-head">
-        <div class="bot-icon">🤖</div>
-        <div>
-          <strong>MANVEXA AI</strong>
-          <div class="chat-status">● Assistant Preview</div>
+  <main>
+    <section id="hero">
+      <div class="container">
+        <span class="tag">INTEGRATED PLATFORM & PORTFOLIO</span>
+        <h1>Connect People.<br><span class="gradient-text">Create Change.</span></h1>
+        <p>MANVEXA is an integrated digital ecosystem spanning modern web applications, RAG pipelines, AI agent frameworks, and enterprise-grade MLOps governance.</p>
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn">Explore Architecture</a>
+          <a href="#chat-section" class="btn btn-secondary">Test AI Agent</a>
         </div>
       </div>
+    </section>
 
-      <div id="messages" aria-live="polite"
-        aria-label="Chat conversation">
-        <div class="msg ai">
-          Welcome to Manvexa AI.
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Core Work & Applications</span>
+          <h2>Production Portfolio</h2>
+          <p>End-to-end web architectures, full-stack tools, and algorithmic engines.</p>
+        </div>
 
-          Ask me about HTML, CSS, Python,
-          JavaScript, DSA and technology.
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <div class="card-icon">🌐</div>
+              <h3>MANVEXA Platform</h3>
+              <p>Unified digital community, collaboration, and learning platform. Features responsive design, interactive modules, and role-based access flows.</p>
+            </div>
+            <div class="tech-badges">
+              <span class="badge">TypeScript</span>
+              <span class="badge">Supabase Auth</span>
+              <span class="badge">Tailwind/CSS</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-icon">✂️</div>
+              <h3>Village Salon Web Catalog</h3>
+              <p>Digital catalog designed for local services and businesses, structuring appointment booking, service pricing, and customer workflow automation.</p>
+            </div>
+            <div class="tech-badges">
+              <span class="badge">HTML5</span>
+              <span class="badge">Responsive CSS</span>
+              <span class="badge">JS State Mgmt</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-icon">⚙️</div>
+              <h3>Algorithm & Python Lab</h3>
+              <p>Implementation of core computer science primitives: dynamic programming (0/1 Knapsack, Climbing Stairs), graph traversal (BFS/DFS), and optimization techniques.</p>
+            </div>
+            <div class="tech-badges">
+              <span class="badge">Python 3.12</span>
+              <span class="badge">NumPy/Pandas</span>
+              <span class="badge">Graph Theory</span>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="typing" id="typing"
-        hidden>Assistant is thinking...</div>
+    <section id="rag-ai">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Intelligent Orchestration</span>
+          <h2>RAG Pipelines & AI Agent Frameworks</h2>
+          <p>Architecting multi-step information retrieval, semantic reasoning, and autonomous execution.</p>
+        </div>
 
-      <div class="quick">
-        <button type="button" data-question="What is HTML?">HTML</button>
-        <button type="button" data-question="What is CSS?">CSS</button>
-        <button type="button" data-question="What is Python?">Python</button>
-        <button type="button" data-question="What is DSA?">DSA</button>
+        <div class="grid-2">
+          <div class="card">
+            <div>
+              <div class="card-icon">🔍</div>
+              <h3>4-Step RAG Architecture</h3>
+              <p><strong>Retrieval:</strong> Hybrid text + vector similarity lookup using embedding models. <br>
+              <strong>Augmentation:</strong> Context reranking and prompt enrichment. <br>
+              <strong>Generation:</strong> LLM synthesis adhering to token constraints. <br>
+              <strong>Iteration:</strong> Automated feedback loop for retrieval optimization.</p>
+            </div>
+            <div class="tech-badges">
+              <span class="badge">Vector DB</span>
+              <span class="badge">Embedding Models</span>
+              <span class="badge">Rerankers</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-icon">🤖</div>
+              <h3>AI Agent & Transformer Stack</h3>
+              <p><strong>Agent Patterns:</strong> ReAct execution, Chain-of-Thought (CoT), metaprompting, tool extensions, and dynamic data stores. <br>
+              <strong>Transformer Core:</strong> Tokenization, self-attention mechanisms, positional encodings, KV caching, and pre-training scaling laws.</p>
+            </div>
+            <div class="tech-badges">
+              <span class="badge">Self-Attention</span>
+              <span class="badge">KV Cache</span>
+              <span class="badge">Function Calling</span>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <form class="chat-input" id="chatForm">
-        <input
-          id="message"
-          type="text"
-          maxlength="1000"
-          placeholder="Ask something..."
-          autocomplete="off"
-          aria-label="Type your message"
-          required>
+    <section id="mlops">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Enterprise Reliability</span>
+          <h2>MLOps & Lifecycle Governance</h2>
+          <p>Ensuring reproducibility, safety, observability, and continuous monitoring across AI deployments.</p>
+        </div>
 
-        <button type="submit" id="send">Send</button>
-      </form>
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <h3>Operations & Pipelines</h3>
+              <p>DataOps, DevOps, ModelOps, and LLMOps lifecycle bridges connecting experimentation to production deployment.</p>
+            </div>
+            <div class="tech-badges">
+              <span class="badge">CI/CD</span>
+              <span class="badge">Automation</span>
+              <span class="badge">Versioning</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <h3>Evaluation & Red Teaming</h3>
+              <p>Automated evaluation benchmarks, hallucination detection, prompt injection defense, and adversarial safety red teaming.</p>
+            </div>
+            <div class="tech-badges">
+              <span class="badge">Safety Guarding</span>
+              <span class="badge">Evals</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <h3>Monitoring & Governance</h3>
+              <p>Real-time inference telemetry, model drift tracking, compute utilization auditing, and AI ethics compliance frameworks.</p>
+            </div>
+            <div class="tech-badges">
+              <span class="badge">Telemetry</span>
+              <span class="badge">Governance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="chat-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Interactive Sandbox</span>
+          <h2>Manvexa AI Assistant</h2>
+          <p>Test the client-side agent logic and architecture routing.</p>
+        </div>
+
+        <div class="chat-box">
+          <div class="chat-header">
+            <div class="chat-title">
+              <span class="status-dot"></span>
+              <span>Manvexa AI Core</span>
+            </div>
+            <span style="font-size:12px; color:var(--muted);">v2.4 Ready</span>
+          </div>
+          <div class="messages" id="messages" role="log" aria-live="polite">
+            <div class="msg ai">Hello! I am the Manvexa AI Assistant. Ask me about RAG pipelines, Transformer blocks, MLOps, or the platform code.</div>
+          </div>
+          <form class="chat-form" id="chatForm">
+            <input type="text" id="userInput" placeholder="Ask about RAG, Transformers, MLOps, or Python..." required autocomplete="off">
+            <button type="submit" class="btn">Execute</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="#hero">Home</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#rag-ai">RAG & AI</a>
+        <a href="#mlops">MLOps</a>
+      </div>
+      <p>© <span id="year"></span> MANVEXA. Integrated Platform & Portfolio.</p>
     </div>
+  </footer>
 
-    <p class="chat-note">
-      Current version: Demo assistant. Real AI responses
-      require a securely configured backend.
-    </p>
-  </div>
-</section>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Dynamic Footer Year
+      const yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
 
-<section id="contact">
-  <div class="container">
-    <div class="cta">
-      <h2>Let's Build the <span class="gradient">Future.</span></h2>
+      // 2. Mobile Menu Toggle
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", () => {
+          const isOpen = navLinks.classList.toggle("active");
+          menuToggle.setAttribute("aria-expanded", isOpen.toString());
+        });
 
-      <p>
-        Every great platform starts with an idea.
-        Join the MANVEXA journey.
-      </p>
+        // Close menu when clicking navigation links
+        navLinks.querySelectorAll("a").forEach(link => {
+          link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
 
-      <a href="#home" class="btn">Explore MANVEXA →</a>
-    </div>
-  </div>
-</section>
+      // 3. Interactive Assistant Logic
+      const chatForm = document.getElementById("chatForm");
+      const userInput = document.getElementById("userInput");
+      const messagesContainer = document.getElementById("messages");
 
-</main>
+      function appendMessage(sender, text) {
+        if (!messagesContainer) return;
+        const msgDiv = document.createElement("div");
+        msgDiv.className = `msg ${sender}`;
+        msgDiv.textContent = text;
+        messagesContainer.appendChild(msgDiv);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }
 
-<footer>
-  <div class="container footer">
+      function getAiResponse(query) {
+        const q = query.toLowerCase();
+        if (q.includes("rag") || q.includes("retrieval")) {
+          return "RAG (Retrieval-Augmented Generation) operates via a 4-step architecture: Retrieval (Hybrid vector + sparse search), Augmentation (Prompt injection & reranking), Generation (LLM execution within window limits), and Iteration (Feedback loops).";
+        }
+        if (q.includes("transformer") || q.includes("attention") || q.includes("kv")) {
+          return "Transformers rely on Self-Attention (Q, K, V matrices), Positional Encodings, multi-head projections, and KV caching during inference to process sequence dependencies efficiently.";
+        }
+        if (q.includes("mlops") || q.includes("governance") || q.includes("eval")) {
+          return "MLOps bridges DataOps, DevOps, and ModelOps. It governs the production lifecycle through continuous telemetry, automated evaluation benches, adversarial red teaming, and deployment tracking.";
+        }
+        if (q.includes("algorithm") || q.includes("python") || q.includes("dsa")) {
+          return "Core algorithmic foundations include dynamic programming (0/1 Knapsack, Climbing Stairs, Fibonacci), Graph Traversals (BFS, DFS, Dijkstra, Max-Flow Min-Cut), and gradient optimization.";
+        }
+        return "MANVEXA integrates your Web UI, RAG systems, AI Agents, and MLOps governance. Try asking about 'RAG', 'Transformer', 'MLOps', or 'Algorithm'.";
+      }
 
-    <div>
-      <a href="#home" class="logo">MANVEXA.</a>
-      <p>Connect People. Create Change.</p>
-    </div>
+      if (chatForm && userInput) {
+        chatForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const query = userInput.value.trim();
+          if (!query) return;
 
-    <div class="footer-links">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#community">Community</a>
-    </div>
+          appendMessage("user", query);
+          userInput.value = "";
 
-    <p>
-      © <span id="year"></span> MANVEXA.
-      All rights reserved.
-    </p>
-
-  </div>
-</footer>
-
-<script>
-"use strict";
-
-const $ = id => document.getElementById(id);
-
-// MOBILE NAVIGATION
-
-const menuBtn = $("menuBtn");
-const navLinks = $("navLinks");
-
-menuBtn.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("active");
-  menuBtn.setAttribute("aria-expanded", String(isOpen));
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("active");
-    menuBtn.setAttribute("aria-expanded", "false");
-  });
-});
-
-// CHAT ELEMENTS
-
-const messages = $("messages");
-const input = $("message");
-const sendBtn = $("send");
-const typing = $("typing");
-
-// IMPORTANT:
-// Leave empty for demo mode.
-// For real AI, configure a secure HTTPS backend endpoint.
-// Never place Gemini/OpenAI secret API keys here.
-
-const CHAT_API_URL = "";
-
-// MESSAGE DISPLAY
-
-function addMessage(text, sender) {
-  const bubble = document.createElement("div");
-
-  bubble.className = "msg " + sender;
-
-  // textContent prevents HTML/script injection.
-  bubble.textContent = text;
-
-  messages.appendChild(bubble);
-  messages.scrollTop = messages.scrollHeight;
-}
-
-// DEMO RESPONSE
-// This is a basic demonstration, not a real AI model.
-
-function demoReply(text) {
-  const m = text.toLowerCase();
-
-  if (/hello|hi|namaste/.test(m))
-    return "Hello! Welcome to MANVEXA. How can I help you?";
-
-  if (m.includes("html"))
-    return "HTML stands for HyperText Markup Language. It provides the structure of a webpage.";
-
-  if (m.includes("css"))
-    return "CSS stands for Cascading Style Sheets. It controls website design, colors and layout.";
-
-  if (m.includes("python"))
-    return "Python is a versatile programming language used in AI, automation, data science and software development.";
-
-  if (m.includes("javascript") || m === "js")
-    return "JavaScript adds interactive functionality to websites and web applications.";
-
-  if (m.includes("dsa"))
-    return "DSA stands for Data Structures and Algorithms. It helps solve programming problems efficiently.";
-
-  if (m.includes("manvexa"))
-    return "MANVEXA is a digital platform built around community, knowledge and growth.";
-
-  if (m.includes("thank"))
-    return "You're welcome! Keep learning and growing.";
-
-  if (m.includes("help"))
-    return "I can answer basic questions about HTML, CSS, Python, JavaScript and DSA in demo mode.";
-
-  return "Thank you for your question. This is the Manvexa demo assistant. Real AI integration is coming through a secure backend.";
-}
-
-// REAL AI BACKEND CONNECTION
-
-async function getAIReply(text) {
-
-  if (!CHAT_API_URL) {
-    await new Promise(resolve => setTimeout(resolve, 450));
-    return demoReply(text);
-  }
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 20000);
-
-  try {
-    const response = await fetch(CHAT_API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      credentials: "omit",
-      signal: controller.signal,
-      body: JSON.stringify({ message: text })
+          setTimeout(() => {
+            const reply = getAiResponse(query);
+            appendMessage("ai", reply);
+          }, 300);
+        });
+      }
     });
-
-    if (!response.ok) {
-      throw new Error("AI service unavailable.");
-    }
-
-    const data = await response.json();
-
-    if (typeof data.reply !== "string" || !data.reply.trim()) {
-      throw new Error("Invalid AI response.");
-    }
-
-    return data.reply.slice(0, 5000);
-
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
-// SEND MESSAGE
-
-let isSending = false;
-
-async function sendMessage(value) {
-
-  const text = String(value || "").trim();
-
-  if (!text || isSending) return;
-
-  if (text.length > 1000) {
-    addMessage("Please keep your message under 1000 characters.", "ai");
-    return;
-  }
-
-  isSending = true;
-  sendBtn.disabled = true;
-
-  addMessage(text, "user");
-
-  input.value = "";
-  typing.hidden = false;
-
-  try {
-    const answer = await getAIReply(text);
-    addMessage(answer, "ai");
-
-  } catch (error) {
-    addMessage(
-      "Sorry, the assistant is temporarily unavailable. Please try again later.",
-      "ai"
-    );
-
-  } finally {
-    typing.hidden = true;
-    isSending = false;
-    sendBtn.disabled = false;
-    input.focus();
-    messages.scrollTop = messages.scrollHeight;
-  }
-}
-
-// FORM SUBMISSION
-
-$("chatForm").addEventListener("submit", event => {
-  event.preventDefault();
-  sendMessage(input.value);
-});
-
-// QUICK QUESTIONS
-
-document.querySelectorAll("[data-question]").forEach(button => {
-  button.addEventListener("click", () => {
-    sendMessage(button.dataset.question);
-  });
-});
-
-// AUTOMATIC COPYRIGHT YEAR
-
-$("year").textContent = new Date().getFullYear();
-
-</script>
-
+  </script>
 </body>
 </html>
+
+   
+  
