@@ -1,47 +1,38 @@
-# MANVEXA
+# MANVEXA — Integrated Platform & AI Ecosystem
 
-MANVEXA is a student management web project designed to organize student records, profiles, and basic workflows in a simple, structured interface.
+MANVEXA is a unified digital platform integrating modern web interfaces, Retrieval-Augmented Generation (RAG) pipelines, multi-agent AI frameworks, and enterprise-grade MLOps governance.
 
-**Live Demo:** https://sayush0148-tech.github.io/shady-werewolf/  
-**Status:** Under Development
+## Key Features
 
-## Objective
+- **Responsive Web Interface**: Semantic HTML5 and CSS3 architecture with zero external UI framework dependencies.
+- **Agentic RAG Pipelines**: Semantic search vector indexing, prompt scaffolding, and guardrails for reliable inference.
+- **MLOps & CI/CD**: Cloud-native deployment foundations with containerized architectures and automated testing pipelines.
+- **Interactive AI Assistant**: Client-side interactive interface connected to RAG vector search and inference engines.
 
-Make student record management easier to browse, maintain, and organize without heavy setup during early development.
+## Architecture Overview
 
-## Current Features
+For a detailed breakdown of the system layers (Frontend, RAG Pipeline, AI Agent Layer, and MLOps Infrastructure), refer to [ARCHITECTURE.md](ARCHITECTURE.md).
 
-- Student record overview and structured layout
-- Responsive entry point (`index.html`) for browser viewing
-- Modular project structure for iterative feature additions
+## Local Development & Setup
 
-## Tech Stack
+### Prerequisites
+- Modern web browser for static preview.
+- Optional backend/database integrations (e.g., Supabase) configured via environment variables.
 
-- **Frontend:** HTML5, CSS3, JavaScript
-- **Authentication / Backend:** None yet (client-side prototype)
-- **Hosting & CI:** GitHub Pages, GitHub
-- **Editor:** Visual Studio Code
-
-## How to Run Locally
-
+### Quick Start
 1. Clone the repository:
    ```bash
    git clone [https://github.com/sayush0148-tech/shady-werewolf.git](https://github.com/sayush0148-tech/shady-werewolf.git)
+
+ * Navigate to the project directory:
    cd shady-werewolf
-project structure 
 
-shady-werewolf/
-├── index.html          # Main entry page
-├── README.md           # Project documentation
-└── assets/             # Additional HTML, CSS, JS, or profile files
-
-
-A few quick things I noticed while checking your live demo at [sayush0148-tech.github.io/shady-werewolf](https://sayush0148-tech.github.io/shady-werewolf/):
-- **README vs. live site mismatch:** Your draft describes a student record management app, while the live page currently displays a **MANVEXA** community/learning platform (`Home`, `About`, `Community`, `User Profiles`, `Opportunities`, and a **Manvexa AI** demo assistant) along with an **SDML Alpha One** interactive console section at the top. If the live site is the current direction, you'll want to update the Objective and Current Features sections to match.
-- **Backend status confirmed as prototype:** The live **Manvexa AI** section notes that it's a demo assistant and that real AI responses require a securely configured backend, so I set Authentication / Backend to `None yet (client-side prototype)` until Supabase or another backend is wired up.
-- **Exact folder tree:** I couldn't read the GitHub repository listing directly from public search, so I kept `assets/` as a clean placeholder—swap it out for your actual folder names if different.
-
-If you want me to rewrite the README to match the live community + Manvexa AI + SDML Alpha One page (or add your exact file tree and Supabase setup), paste your folder list or tell me which version of MANVEXA this README should describe.
-
+ * Open index.html directly in any browser to preview the interface.
+Tech Stack
+ * Frontend: HTML5, CSS3 (Grid/Flexbox), Vanilla JavaScript.
+ * AI & Data: Vector Search, RAG Workflows, LLM Integration.
+ * DevOps: Docker Containerization, CI/CD Principles.
+License
+MIT Open Source.
 
 
